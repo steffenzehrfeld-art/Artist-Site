@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Einrichtung</title>
+<style>
+:root{--bg:#0b0e16;--bg2:#131820;--text:#eef1f6;--muted:#9aa3b2;--accent:#e0b36a;--line:rgba(220,228,255,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(900px 500px at 50% -10%,#243056,var(--bg) 60%);color:var(--text);font-family:"Avenir Next","Segoe UI",Helvetica,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}
+.win{width:520px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:28px 28px 24px;box-shadow:0 28px 70px rgba(0,0,0,.5)}
+.k{letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:var(--accent);margin-bottom:6px}
+h2{font-weight:500;font-size:22px;margin-bottom:6px}
+.lead{color:var(--muted);font-size:13px;margin-bottom:16px;line-height:1.45}
+.field{margin-bottom:9px}
+.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+.box{height:34px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.28);padding:8px 10px;font-size:13px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vat{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:5px;margin:8px 0 4px}
+.vat span{color:var(--text)}
+.ghost{margin-top:12px;width:100%;height:40px;border-radius:999px;border:1px solid var(--accent);background:rgba(224,179,106,.16);color:var(--accent);font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;display:grid;place-items:center}
+.chrome{display:flex;gap:6px;margin-bottom:14px}
+.dot{width:10px;height:10px;border-radius:50%}
+.d1{background:#ff5f57}.d2{background:#febc2e}.d3{background:#28c840}
+</style></head>
+<body>
+<div class="win">
+  <div class="chrome"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span></div>
+  <p class="k">Artist Site</p>
+  <h2>Deine Offline-Galerie</h2>
+  <p class="lead">Beim ersten Öffnen Name, Anschrift und Radio eintragen. Die Angaben erscheinen in der Galerie, auf Rechnungen und im Bildschirmschoner.</p>
+  <div class="field"><label>Name</label><div class="box">Mira Holm</div></div>
+  <div class="row">
+    <div class="field"><label>Straße</label><div class="box">Atelierweg 4</div></div>
+    <div class="field"><label>PLZ / Ort</label><div class="box">22765 Hamburg</div></div>
+  </div>
+  <div class="row">
+    <div class="field"><label>E-Mail</label><div class="box">mira@atelier.example</div></div>
+    <div class="field"><label>Telefon</label><div class="box">040 000000</div></div>
+  </div>
+  <div class="vat">
+    <span>● Keine MwSt – nebenberuflich</span>
+    <span>○ 7 % MwSt – Künstler, gewerblich</span>
+    <span>○ 19 % MwSt – Händler, Galerien</span>
+  </div>
+  <div class="ghost">Galerie starten</div>
+</div>
+</body></html>

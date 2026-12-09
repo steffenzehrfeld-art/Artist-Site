@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Galerie</title>
+<style>
+:root{--bg:#0b0e16;--bg2:#131820;--text:#eef1f6;--muted:#9aa3b2;--accent:#e0b36a;--line:rgba(220,228,255,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Avenir Next","Segoe UI",Helvetica,sans-serif;padding:16px 22px 24px}
+.top{display:flex;align-items:center;gap:10px;height:52px;margin-bottom:16px}
+.brand em{font-style:normal;font-weight:600;display:block;font-size:15px}
+.brand span{color:var(--muted);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.search{margin-left:16px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--muted);font-size:12px;background:rgba(255,255,255,.04);width:240px}
+.sp{flex:1}
+.btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:600}
+.hero{display:grid;grid-template-columns:200px 1fr;gap:24px;margin-bottom:18px}
+.portrait{height:188px;border-radius:16px;background:linear-gradient(160deg,#4a3018,#1a1410 55%,#0e1628);border:1px solid var(--line)}
+h1{font-weight:500;font-size:26px;margin:4px 0 6px}
+.roles{color:var(--accent);font-size:13px;margin-bottom:8px}
+.bio{color:var(--muted);font-size:13px;line-height:1.5;max-width:540px}
+.stats{display:flex;gap:22px;margin-top:14px}
+.stat b{display:block;font-size:18px}.stat small{color:var(--muted);font-size:11px}
+.chips{display:flex;gap:8px;margin-bottom:14px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--muted)}
+.chip.on{color:var(--text);border-color:var(--accent);background:rgba(224,179,106,.14)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:var(--bg2);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.thumb{height:148px}
+.card p{padding:10px 12px 12px;font-size:13px}
+.card small{color:var(--muted);display:block;margin-top:2px}
+.t1{background:linear-gradient(135deg,#c45c12,#7a2010 40%,#1a1020)}
+.t2{background:linear-gradient(135deg,#2a5a8a,#0c1e3c 50%,#e8c878)}
+.t3{background:linear-gradient(160deg,#1a3a22,#0a1610 60%,#c4d4a0)}
+.t4{background:linear-gradient(135deg,#5a2a6a,#120818 45%,#f0b0c8)}
+.chrome{display:flex;gap:6px;margin-bottom:10px}
+.dot{width:10px;height:10px;border-radius:50%}
+.d1{background:#ff5f57}.d2{background:#febc2e}.d3{background:#28c840}
+</style></head>
+<body>
+<div class="chrome"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span></div>
+<div class="top">
+  <div class="brand"><em>Mira Holm</em><span>Offline-Galerie</span></div>
+  <div class="search">Werk, Technik, Wort …</div>
+  <div class="sp"></div>
+  <div class="btn">MKI</div><div class="btn">Σ</div><div class="btn">€</div>
+  <div class="btn">◐</div><div class="btn">❚❚</div><div class="btn">?</div>
+</div>
+<section class="hero">
+  <div class="portrait"></div>
+  <div>
+    <h1>Mira Holm</h1>
+    <p class="roles">Malerin · Zeichnerin · Digitale Künstlerin</p>
+    <p class="bio">Eigene Werke, eigene Preise, eigene Rechnungen – alles bleibt auf diesem Rechner. Kein Konto, kein Shop, keine Cloud.</p>
+    <div class="stats">
+      <div class="stat"><b>24</b><small>Kunstwerke</small></div>
+      <div class="stat"><b>11</b><small>Ideen/Skizzen</small></div>
+      <div class="stat"><b>3</b><small>Verkauft</small></div>
+      <div class="stat"><b>4.200 €</b><small>Verkaufswert</small></div>
+    </div>
+  </div>
+</section>
+<div class="chips">
+  <span class="chip on">Alle</span><span class="chip">Werke</span><span class="chip">Skizzen</span>
+  <span class="chip">Skulptur</span><span class="chip">Verkauft</span>
+</div>
+<div class="grid">
+  <div class="card"><div class="thumb t1"></div><p>Abendrot<small>Acryl · 2024 · 1.200 €</small></p></div>
+  <div class="card"><div class="thumb t2"></div><p>Küstenlinie<small>Öl · 2023 · 2.400 €</small></p></div>
+  <div class="card"><div class="thumb t3"></div><p>Gartenweg<small>Tusche · 2025</small></p></div>
+  <div class="card"><div class="thumb t4"></div><p>Nachtstudio<small>Digital · 2024 · Verkauft</small></p></div>
+</div>
+</body></html>

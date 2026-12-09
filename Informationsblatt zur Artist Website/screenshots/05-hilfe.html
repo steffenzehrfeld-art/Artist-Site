@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Hilfe</title>
+<style>
+:root{--bg:#0b0e16;--bg2:#131820;--text:#eef1f6;--muted:#9aa3b2;--accent:#e0b36a;--line:rgba(220,228,255,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Avenir Next","Segoe UI",Helvetica,sans-serif;padding:16px 22px}
+.chrome{display:flex;gap:6px;margin-bottom:12px}
+.dot{width:10px;height:10px;border-radius:50%}
+.d1{background:#ff5f57}.d2{background:#febc2e}.d3{background:#28c840}
+.sheet{max-width:680px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:0 auto}
+h1{font-weight:500;font-size:20px;margin-bottom:4px}
+.lead{color:var(--muted);font-size:13px;margin-bottom:16px}
+h3{font-size:14px;margin:14px 0 6px}
+p{color:var(--muted);font-size:13px;line-height:1.5;margin-bottom:8px}
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:13px;margin:8px 0 12px}
+.langs span.on{color:var(--accent)}
+.cols{display:flex;gap:22px;align-items:center;margin:8px 0 12px}
+.sw{width:46px;height:30px;border-radius:6px;border:1px solid var(--line)}
+.mot{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:13px;color:var(--muted)}
+.ghost{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12px;margin-right:6px;margin-top:6px}
+.gold{border-color:var(--accent);color:var(--accent)}
+</style></head>
+<body>
+<div class="chrome"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span></div>
+<div class="sheet">
+  <h1>Hilfe und Befehle</h1>
+  <p class="lead">Ordner aufnehmen, Galerie aktualisieren, iPhone und EPUB.</p>
+  <h3>Farben</h3>
+  <p>Eine Farbe für den Hintergrund im Tagmodus und eine für den Nachtmodus.</p>
+  <div class="cols">
+    <div><div class="sw" style="background:#dceaf6"></div><small style="color:#9aa3b2;font-size:11px">Tagmodus</small></div>
+    <div><div class="sw" style="background:#0b0e16"></div><small style="color:#9aa3b2;font-size:11px">Nachtmodus</small></div>
+  </div>
+  <h3>Sprache</h3>
+  <p>Die gesamte Oberfläche wechselt in die gewählte Sprache.</p>
+  <div class="langs">
+    <span class="on">● Deutsch</span><span>○ English</span>
+    <span>○ Français</span><span>○ Español</span>
+    <span>○ Polski</span><span>○ Nederlands</span>
+    <span>○ Italiano</span><span>○ Latein</span>
+  </div>
+  <h3>Pause und Startanimation</h3>
+  <div class="mot">
+    <span>● Kunst in der Provinz</span><span>○ Die Sonne</span>
+    <span>○ Der Mond und die Erde</span><span>○ Skizze von Van Gogh</span>
+  </div>
+  <span class="ghost gold">Farben speichern</span>
+  <span class="ghost gold">Sprache speichern</span>
+</div>
+</body></html>

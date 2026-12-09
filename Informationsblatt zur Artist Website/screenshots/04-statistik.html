@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Statistik</title>
+<style>
+:root{--bg:#0b0e16;--bg2:#131820;--text:#eef1f6;--muted:#9aa3b2;--accent:#e0b36a;--line:rgba(220,228,255,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Avenir Next","Segoe UI",Helvetica,sans-serif;padding:16px 22px}
+.chrome{display:flex;gap:6px;margin-bottom:12px}
+.dot{width:10px;height:10px;border-radius:50%}
+.d1{background:#ff5f57}.d2{background:#febc2e}.d3{background:#28c840}
+h1{font-weight:500;font-size:22px;margin-bottom:4px}
+.lead{color:var(--muted);font-size:13px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.panel h3{font-size:13px;color:var(--accent);margin-bottom:10px;letter-spacing:.06em;text-transform:uppercase}
+.chart{display:flex;align-items:flex-end;gap:12px;height:140px}
+.bar{flex:1;background:linear-gradient(180deg,var(--accent),#6a4214);border-radius:6px 6px 0 0;position:relative}
+.bar span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted);white-space:nowrap}
+.row{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.row b{color:var(--text);font-weight:500}
+.hint{margin-top:10px;font-size:12px;color:var(--muted)}
+</style></head>
+<body>
+<div class="chrome"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span></div>
+<h1>Statistik</h1>
+<p class="lead">Übersicht und Umsatz aus den Rechnungen. Jahr oder Monat antippen zeigt die verkauften Werke.</p>
+<div class="grid">
+  <div class="panel">
+    <h3>Umsatz nach Jahr</h3>
+    <div class="chart">
+      <div class="bar" style="height:42%"><span>2023</span></div>
+      <div class="bar" style="height:70%"><span>2024</span></div>
+      <div class="bar" style="height:88%"><span>2025</span></div>
+      <div class="bar" style="height:55%"><span>2026</span></div>
+    </div>
+    <p class="hint">Antippen öffnet die verkauften Werke des Jahres.</p>
+  </div>
+  <div class="panel">
+    <h3>Status</h3>
+    <div class="row"><span>Verfügbar</span><b>18</b></div>
+    <div class="row"><span>Verkauft</span><b>3</b></div>
+    <div class="row"><span>Info</span><b>3</b></div>
+    <div class="row"><span>Verkaufswert</span><b>4.200 €</b></div>
+    <div class="row"><span>Gesamtwert</span><b>18.600 €</b></div>
+  </div>
+  <div class="panel">
+    <h3>Technik</h3>
+    <div class="row"><span>Acryl</span><b>9</b></div>
+    <div class="row"><span>Öl</span><b>5</b></div>
+    <div class="row"><span>Tusche</span><b>6</b></div>
+    <div class="row"><span>Digital</span><b>4</b></div>
+  </div>
+  <div class="panel">
+    <h3>Umsatz nach Monat</h3>
+    <div class="chart">
+      <div class="bar" style="height:30%"><span>Jan</span></div>
+      <div class="bar" style="height:22%"><span>Feb</span></div>
+      <div class="bar" style="height:60%"><span>Mär</span></div>
+      <div class="bar" style="height:40%"><span>Apr</span></div>
+      <div class="bar" style="height:78%"><span>Mai</span></div>
+      <div class="bar" style="height:50%"><span>Jun</span></div>
+    </div>
+  </div>
+</div>
+</body></html>

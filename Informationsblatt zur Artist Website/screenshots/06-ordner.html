@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Werk-Ordner</title>
+<style>
+:root{--bg:#0b0e16;--bg2:#131820;--bg3:#1c2233;--text:#eef1f6;--muted:#9aa3b2;--accent:#e0b36a;--line:rgba(220,228,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:"Avenir Next","Segoe UI",Helvetica,sans-serif}
+body{padding:16px 20px 18px}
+.chrome{display:flex;gap:6px;margin-bottom:12px}
+.dot{width:10px;height:10px;border-radius:50%}
+.d1{background:#ff5f57}.d2{background:#febc2e}.d3{background:#28c840}
+h1{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.lead{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.45}
+.tree{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px}
+.row{display:flex;align-items:flex-start;gap:10px;margin:7px 0}
+.pad{width:18px;flex:0 0 18px}
+.pad2{width:36px;flex:0 0 36px}
+.ico{width:22px;height:18px;flex:0 0 22px;border-radius:3px 3px 2px 2px;position:relative}
+.ico.gal{background:linear-gradient(180deg,#3a4258,#1c2233);border:1px solid var(--line)}
+.ico.werk{background:linear-gradient(180deg,#e0b36a,#a56b22);border:1px solid #8a5a18}
+.ico.werk::before{content:"";position:absolute;left:0;top:-4px;width:9px;height:5px;border-radius:2px 2px 0 0;background:#c49240}
+.ico.sys{background:linear-gradient(180deg,#4a5568,#2a3144);border:1px solid var(--line);opacity:.85}
+.ico.pic{width:16px;height:12px;flex:0 0 16px;margin-top:3px;border-radius:2px;background:linear-gradient(135deg,#c45c12,#1a1020 70%,#e8c878);border:1px solid var(--line)}
+.name{font-size:13px;line-height:1.3}
+.name b{font-weight:600}
+.name small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
+.tag{display:inline-block;margin-left:8px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(224,179,106,.4);border-radius:999px;padding:1px 7px;vertical-align:middle}
+.note{margin-top:12px;font-size:11.5px;color:var(--muted);line-height:1.45}
+.note strong{color:var(--accent);font-weight:600}
+</style></head>
+<body>
+<div class="chrome"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span></div>
+<h1>Ein Ordner = ein Kunstwerk</h1>
+<p class="lead">Neben _galerie liegt für jedes Werk ein eigener Ordner. Der Name des Ordners ist der Name des Werks.</p>
+<div class="tree">
+  <div class="row">
+    <span class="ico gal"></span>
+    <div class="name"><b>Artist Site</b><small>dein Galerie-Ordner auf dem Mac</small></div>
+  </div>
+  <div class="row">
+    <span class="pad"></span>
+    <span class="ico sys"></span>
+    <div class="name"><b>_galerie</b> <span class="tag">nicht umbenennen</span><small>Technik der Website</small></div>
+  </div>
+  <div class="row">
+    <span class="pad"></span>
+    <span class="ico werk"></span>
+    <div class="name"><b>Abendrot</b> <span class="tag">Ordnername = Werktitel</span><small>nur Fotos dieses einen Werks</small></div>
+  </div>
+  <div class="row">
+    <span class="pad2"></span>
+    <span class="ico pic"></span>
+    <div class="name">foto 1.jpg</div>
+  </div>
+  <div class="row">
+    <span class="pad2"></span>
+    <span class="ico pic"></span>
+    <div class="name">foto 2.jpg</div>
+  </div>
+  <div class="row">
+    <span class="pad"></span>
+    <span class="ico werk"></span>
+    <div class="name"><b>Blaue Stunde</b><small>nur Fotos dieses einen Werks</small></div>
+  </div>
+  <div class="row">
+    <span class="pad2"></span>
+    <span class="ico pic"></span>
+    <div class="name">foto 1.jpg</div>
+  </div>
+</div>
+<p class="note"><strong>Im Hintergrund, offline:</strong> Der Ordnername gilt für Karte, Suche, Rechnung, Zertifikat, Preisschild und Mini-KI.</p>
+</body></html>

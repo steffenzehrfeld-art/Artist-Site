@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524 200" role="img" aria-label="Artist Site">
+  <g id="mark">
+    <rect x="4" y="4" width="192" height="192" rx="40" fill="#0b0e16"/>
+    <rect x="18" y="18" width="164" height="164" rx="28" fill="none" stroke="#e0b36a" stroke-width="2.4"/>
+    <rect x="54" y="42" width="92" height="116" rx="2" fill="none" stroke="#e0b36a" stroke-width="5"/>
+    <rect x="68" y="56" width="64" height="88" fill="none" stroke="#e0b36a" stroke-width="1.7"/>
+  </g>
+  <text x="232" y="116" fill="#f4ead4" font-family="Avenir Next, Helvetica Neue, Helvetica, sans-serif" font-size="62" font-weight="500" letter-spacing="0.5">Artist Site</text>
+  <rect x="234" y="136" width="168" height="2.2" fill="#e0b36a"/>
+</svg>

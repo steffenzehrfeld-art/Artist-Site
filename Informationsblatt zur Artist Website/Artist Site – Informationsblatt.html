@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Artist Site · Informationsblatt</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #0f1218; }
+    html, body, .page {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    body { font-family: "Avenir Next", "Segoe UI", Helvetica, sans-serif; color: #1c140c; }
+    .page {
+      width: 210mm; height: 297mm;
+      page-break-after: always;
+      position: relative;
+      overflow: hidden;
+      background: #f4ead4;
+    }
+    .page:last-child { page-break-after: auto; }
+    .cover {
+      background: #0b0e16;
+      color: #f4ead4;
+    }
+    .cover img.hero {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+    }
+    .cover .veil {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(8,10,16,.35) 0%, rgba(8,10,16,.55) 42%, rgba(8,10,16,.92) 100%);
+    }
+    .cover .inner {
+      position: absolute; left: 16mm; right: 16mm; bottom: 18mm; top: 16mm;
+      display: flex; flex-direction: column;
+    }
+    .kicker {
+      letter-spacing: .34em; text-transform: uppercase;
+      font-size: 11px; color: #e0b36a; margin: 0 0 8px;
+    }
+    .cover h1 {
+      font-weight: 500; font-size: 42px; letter-spacing: .04em;
+      margin: 0 0 6px; line-height: 1.05;
+    }
+    .cover .sub {
+      font-size: 15px; color: #d7c7a2; margin: 0 0 10px; max-width: 168mm; line-height: 1.4;
+    }
+    .cover .ver {
+      margin: 0 0 8px;
+      font-size: 13px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #e0b36a;
+    }
+    .cover .v2 {
+      font-size: 14px;
+      color: #f6edd8;
+      margin: 0 0 14px;
+      max-width: 170mm;
+      line-height: 1.45;
+    }
+    .cover .push { flex: 1; }
+    .logo-plate {
+      align-self: flex-start;
+      background: rgba(11,14,22,.82);
+      border: 1px solid rgba(224,179,106,.45);
+      border-radius: 12px;
+      padding: 2.4mm 4.2mm 2.4mm 2.2mm;
+      margin: 0 0 5mm;
+    }
+    .logo-plate img {
+      height: 14mm;
+      width: auto;
+      display: block;
+    }
+    .cover .foot {
+      font-size: 11px; color: #c4b49a; letter-spacing: .08em;
+    }
+    a.dl {
+      display: inline-block;
+      align-self: flex-start;
+      margin: 0 0 12px;
+      padding: 8px 18px;
+      background: #e0b36a;
+      color: #1c140c;
+      text-decoration: none;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      word-break: normal;
+    }
+    .pad { padding: 14mm 16mm 14mm; }
+    h2 {
+      font-size: 18px; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; color: #7a5a22; margin: 0 0 8px;
+    }
+    h3 {
+      font-size: 13px; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; color: #8a4a12; margin: 11px 0 5px;
+    }
+    p, li { font-size: 11.2px; line-height: 1.45; margin: 0 0 7px; }
+    ul { margin: 0 0 8px; padding-left: 4.5mm; }
+    .lead { font-size: 13px; color: #5c5346; margin-bottom: 10px; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; align-items: start; }
+    .shot-frame {
+      width: 100%;
+      background: #0b0e16;
+      border-radius: 6px;
+      border: 1px solid rgba(44,26,16,.16);
+      box-shadow: 0 8px 22px rgba(20,12,4,.16);
+      overflow: hidden;
+    }
+    .shot-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .cap {
+      font-size: 9.5px; color: #6d6458; margin: 3px 0 0; letter-spacing: .02em;
+    }
+    .box {
+      background: #efe4cc; border: 1px solid rgba(44,26,16,.16);
+      border-radius: 8px; padding: 7px 10px; margin: 8px 0 10px;
+    }
+    .warn {
+      background: #f3e2c8; border: 1px solid #c4a05a;
+      border-radius: 8px; padding: 8px 10px; margin: 8px 0 10px;
+    }
+    .warn strong { color: #7a3a10; }
+    .footline {
+      position: absolute; left: 16mm; right: 16mm; bottom: 8mm;
+      font-size: 9px; color: #7a7164; display: flex; justify-content: space-between;
+    }
+    .band {
+      position: absolute; left: 0; right: 0; top: 0; height: 7mm;
+      background: #0b0e16;
+    }
+    .band span {
+      color: #e0b36a; font-size: 9px; letter-spacing: .28em;
+      text-transform: uppercase; position: absolute; left: 16mm; top: 2.1mm;
+    }
+    .steps { counter-reset: s; padding-left: 0; list-style: none; }
+    .steps li {
+      counter-increment: s; position: relative; padding-left: 8mm; margin-bottom: 5px;
+    }
+    .steps li::before {
+      content: counter(s);
+      position: absolute; left: 0; top: 0;
+      width: 5.2mm; height: 5.2mm; border-radius: 50%;
+      background: #0b0e16; color: #e0b36a;
+      font-size: 8px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 5.2mm; text-align: center;
+    }
+    .tiny { font-size: 10px; color: #5c5346; }
+    .pay {
+      background: #0b0e16; color: #f4ead4; border-radius: 8px;
+      padding: 9px 12px; margin-top: 6px;
+    }
+    .pay strong { color: #e0b36a; }
+    .mood {
+      width: 100%; height: 38mm; object-fit: cover; object-position: center;
+      border-radius: 6px;
+      border: 1px solid rgba(44,26,16,.16);
+    }
+    .feat {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 4mm;
+      background: #0b0e16;
+      color: #f4ead4;
+      border-radius: 8px;
+      padding: 9mm 7mm 8.5mm;
+      margin-top: 7mm;
+    }
+    .feat h4 {
+      color: #e0b36a;
+      font-size: 10.5px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin: 0 0 3px;
+      font-weight: 600;
+    }
+    .feat p {
+      font-size: 10.2px;
+      color: #c4b49a;
+      margin: 0;
+      line-height: 1.4;
+    }
+    .files {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2mm 8mm;
+      margin: 0;
+      padding-left: 4.5mm;
+    }
+    .files li { margin-bottom: 3px; font-size: 10.8px; }
+    code { font-family: "SF Mono", Menlo, monospace; font-size: 10px; }
+    a { color: #7a4a12; word-break: break-all; }
+    .sizes {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 8mm 12mm;
+      background: #efe4cc;
+      border: 1px solid rgba(44,26,16,.16);
+      border-radius: 8px;
+      padding: 7mm 8mm 6mm;
+      margin: 4px 0 6px;
+    }
+    .size-item { display: flex; align-items: flex-end; gap: 4mm; }
+    .size-sq {
+      width: 52mm;
+      height: 52mm;
+      background: #0b0e16;
+      border-radius: 2px;
+      flex: 0 0 auto;
+    }
+    .size-sq.small {
+      width: 4.52mm;
+      height: 4.52mm;
+      background: #e0b36a;
+      border: 0.35mm solid #0b0e16;
+      border-radius: 0.6px;
+    }
+    .size-lab { margin: 0; }
+    .size-lab .k {
+      display: block;
+      font-size: 9px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #8a4a12;
+      margin: 0 0 2px;
+    }
+    .size-lab strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      color: #1c140c;
+      line-height: 1.15;
+    }
+    .size-lab span {
+      display: block;
+      font-size: 11px;
+      color: #5c5346;
+      margin-top: 2px;
+    }
+    .docs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6mm;
+      align-items: start;
+    }
+    .docs .shot-frame { background: #f7f1e4; }
+    .docs .shot-frame img {
+      height: 112mm;
+      object-fit: contain;
+      object-position: top center;
+      background: #f7f1e4;
+    }
+    .hi {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1mm 8mm;
+      margin: 0 0 8px;
+      padding-left: 4.5mm;
+    }
+    .hi li { margin-bottom: 2px; font-size: 10.6px; }
+    .toc { list-style: none; padding: 0; margin: 2mm 0 0; }
+    .toc li {
+      background: #efe4cc;
+      border: 1px solid rgba(44,26,16,.12);
+      border-radius: 8px;
+      margin: 0 0 3.2mm;
+    }
+    .toc a {
+      display: grid;
+      grid-template-columns: 18mm 1fr;
+      gap: 4mm;
+      align-items: center;
+      padding: 4.2mm 6mm;
+      color: inherit;
+      text-decoration: none;
+      word-break: normal;
+    }
+    .toc .n {
+      font-size: 26px;
+      font-weight: 600;
+      color: #7a5a22;
+      line-height: 1;
+    }
+    .toc b {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: .01em;
+    }
+    .toc small {
+      display: block;
+      font-size: 11.5px;
+      color: #5c5346;
+      margin-top: 1px;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1 COVER -->
+  <section class="page cover">
+    <img class="hero" src="assets/atelier.jpg" alt="">
+    <div class="veil"></div>
+    <div class="inner">
+      <div class="logo-plate">
+        <img src="assets/logo.svg" alt="Artist Site">
+      </div>
+      <p class="kicker">Offline-Galerie für Künstlerinnen und Künstler</p>
+      <div class="push"></div>
+      <h1>Artist Site</h1>
+      <p class="ver">Version 2.1</p>
+      <p class="sub">Eine eigene Website für deine Werke. Offline auf dem Mac, unterwegs oder online – ohne Shop und ohne monatliche Gebühr. Du zeigst, du verkaufst, du schreibst Rechnung und Echtheitsurkunde selbst.</p>
+      <p class="v2">Version 2.1 kommt ohne zusätzliche Installationsschritte mit Apple-Software aus. Auf Wunsch lassen sich Startbildschirm und Bildschirmschoner abschalten. In der ZIP fürs Webhosting wählst du: Preise immer anzeigen, oder ein Passwort anfordern. Das Passwort entsteht aus einem Algorithmus deiner Angaben.</p>
+      <a class="dl" href="https://459260c2-ba91-4515-a9db-733050007c44.filesusr.com/archives/cb521c_40202d82dd554eeaa9793eb23a7c696a.zip?dn=Artist%20Site.zip">Download hier</a>
+      <p class="foot">Pixel-Poet Steffen Zehrfeld · art@steffenzehrfeld.de<br>Kleine Datei, Versand auf Anfrage per Mail · derzeit nur mit Apple OS (Mac)</p>
+    </div>
+  </section>
+
+  <!-- PAGE 2 TOC -->
+  <section class="page">
+    <div class="band"><span>Artist Site · Inhalt</span></div>
+    <div class="pad" style="padding-top:16mm">
+      <h2>Inhalt</h2>
+      <p class="lead">Acht Seiten. Ein Klick auf die Zeile oder die Zahl springt dorthin.</p>
+      <ol class="toc">
+        <li><a href="#kann"><span class="n">3</span><span><b>Was sie kann</b><small>Galerie, Preise, Verkauf und dein Name</small></span></a></li>
+        <li><a href="#geht"><span class="n">4</span><span><b>So geht’s</b><small>Einrichten, ein Ordner pro Werk, Befehle</small></span></a></li>
+        <li><a href="#hinweis"><span class="n">5</span><span><b>Hinweis und Unterstützung</b><small>Keine Steuerberatung. PayPal ist freiwillig.</small></span></a></li>
+        <li><a href="#iphone"><span class="n">6</span><span><b>iPhone und iPad</b><small>ZIP, App Pagira, fünf Schriften, Größe als Beispiel</small></span></a></li>
+        <li><a href="#rechnung"><span class="n">7</span><span><b>Rechnung und Zertifikat</b><small>Beispiel einer Urkunde und einer Rechnung mit 7 % MwSt</small></span></a></li>
+        <li><a href="#online"><span class="n">8</span><span><b>Offline, unterwegs oder online</b><small>Highlights und die Web-ZIP: Preise sichtbar oder per Passwort.</small></span></a></li>
+      </ol>
+    </div>
+    <div class="footline"><span>Artist Site · Informationsblatt</span><span>2</span></div>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section class="page" id="kann">
+    <div class="band"><span>Artist Site · Was sie kann</span></div>
+    <div class="pad" style="padding-top:16mm">
+      <h2>Wozu die Artist Site da ist</h2>
+      <p class="lead">Du bekommst eine fertige Galerie und nutzt sie so, wie du willst: offline auf dem Mac, unterwegs oder online. Derzeit läuft die Datei mit Apple OS. Ich versende sie auf Anfrage per Mail. Dein Name, deine Werke, deine Seite.</p>
+      <div class="cols">
+        <div>
+          <h3>Das kannst du damit machen</h3>
+          <ul>
+            <li>Werke als Bildschirm-Galerie zeigen, suchen und filtern</li>
+            <li>Preise und Status setzen (verfügbar, verkauft, Info)</li>
+            <li>Jahr, Technik, Träger, Form, Maße und Text am Werk eintragen</li>
+            <li>Rechnung und Echtheitszertifikat schreiben, drucken, teilen</li>
+            <li>Preisschilder mit Kurztext aus deinen Angaben erzeugen</li>
+            <li>Umsatz nach Jahr, Monat und Tag sehen – mit Klick auf die verkauften Werke</li>
+            <li>Die Galerie als ZIP aufs iPhone legen (öffnen mit der App Pagira) und als kleines EPUB in Apple Bücher</li>
+            <li>Eine zweite ZIP als fertige Website hochladen, online nur zum Ansehen</li>
+            <li>Eigenes Radio (radio.de, laut.fm oder Stream), Bildschirmschoner mit deinem Namen, Tag- und Nachtfarbe, fünf Schriften, acht Sprachen</li>
+            <li>Die Mini-KI fragt dein Archiv, Rechnungen und Zertifikate – offline</li>
+            <li>Alle Eingaben löschen und die Einrichtung von vorn beginnen (Nachfrage Ja oder Nein)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Vorteil für dich als Künstler</h3>
+          <ul>
+            <li><strong>Du bleibst unabhängig.</strong> Kein Portal, keine Provision, keine Cloud.</li>
+            <li><strong>Dein Name steht überall.</strong> Galerie, Rechnung, Zertifikat, Bildschirmschoner.</li>
+            <li><strong>Die Werke bleiben bei dir.</strong> Ordner auf der Platte, nicht auf einem Server.</li>
+            <li><strong>Ein Ordner, ein Werk.</strong> Den Ordner so benennen wie das Kunstwerk. Die Galerie nutzt diesen Namen offline im Hintergrund.</li>
+            <li><strong>Verkauf ist dokumentiert.</strong> Nummer, Käufer, Datum – Rechnung und Urkunde gehören zusammen.</li>
+            <li><strong>Du siehst, was läuft.</strong> Statistik aus deinen eigenen Rechnungen.</li>
+            <li><strong>Unterwegs dieselbe Galerie.</strong> iPhone-ZIP (App Pagira) und EPUB, Preise und Status inklusive.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cols" style="margin-top:3mm">
+        <div>
+          <div class="shot-frame">
+            <img src="screenshots/01-galerie-frame.png" alt="Galerie-Übersicht">
+          </div>
+          <p class="cap">Übersicht: Werke, Filter, Preise – mit deinem Namen oben. (Beispielansicht Mira Holm)</p>
+        </div>
+        <div>
+          <div class="shot-frame">
+            <img src="screenshots/02-einrichtung-crop.png" alt="Erste Einrichtung">
+          </div>
+          <p class="cap">Erstes Öffnen: Name, Adresse, Radio und MwSt einmal eintragen.</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div>
+          <h4>Offline</h4>
+          <p>Auf deinem Mac. Ohne Konto, ohne Abo, ohne monatliche Gebühr.</p>
+        </div>
+        <div>
+          <h4>Unterwegs</h4>
+          <p>ZIP fürs iPhone, öffnen mit Pagira. Dazu ein EPUB für Apple Bücher.</p>
+        </div>
+        <div>
+          <h4>Online</h4>
+          <p>Fertige ZIP hochladen. Preise immer sichtbar, oder erst nach Passwort. Impressum mit deiner Mail.</p>
+        </div>
+        <div>
+          <h4>Verkauf</h4>
+          <p>Preis, Status, Rechnung, Zertifikat und Umsatzstatistik an einem Ort.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footline"><span>Artist Site · Informationsblatt</span><span>3</span></div>
+  </section>
+
+  <!-- PAGE 4 -->
+  <section class="page" id="geht">
+    <div class="band"><span>Artist Site · So bedienst du sie</span></div>
+    <div class="pad" style="padding-top:16mm">
+      <h2>Kurz und verständlich: so geht’s</h2>
+      <ol class="steps">
+        <li>Den ganzen Ordner <strong>Artist Site</strong> auf den Mac kopieren (derzeit Apple OS). Den inneren Ordner <code>_galerie</code> nicht umbenennen.</li>
+        <li><strong>Galerie öffnen.html</strong> doppelklicken. Version 2.1 braucht keine zusätzliche Installation mit Apple-Software. Beim ersten Mal Name, Anschrift, Mail, Website, Telefon, Radio und MwSt eintragen und den Knopf auf der Seite drücken.</li>
+        <li>Für jedes Werk einen eigenen Unterordner <em>neben</em> <code>_galerie</code> anlegen. In einem Ordner speicherst du nur Fotos von diesem einen Kunstwerk und nennst den Ordner so wie das Werk. Die Offline-Website nimmt den Ordnernamen und verwendet ihn im Hintergrund für Galerie, Suche, Rechnung, Zertifikat, Preisschild und Mini-KI – alles bleibt auf deinem Rechner. Oder <strong>Galerie einrichten</strong> nutzen, wenn die Werke schon woanders liegen.</li>
+        <li>Die Übersicht zeigt die Werke, die schon in der Galerie stehen. Preise, Texte, Rechnungen und Zertifikate trägst du in der geöffneten Seite ein.</li>
+        <li>Am Werk Preis und Status setzen, Text ändern, Rechnung oder Zertifikat schreiben. Oben: Statistik, Billing, Pause, Hilfe.</li>
+        <li>Für unterwegs gibt es eine ZIP und ein EPUB. Die ZIP liegt auf dem Schreibtisch; auf iPhone und iPad öffnet sie zum Beispiel die App Pagira.</li>
+      </ol>
+      <p class="tiny">Die komplette Handhabung steht in der Galerie unter dem Fragezeichen und in der Datei Installationsanweisung.html.</p>
+      <div class="shot-frame" style="margin-top:3mm">
+        <img src="screenshots/06-ordner-frame.png" alt="Ein Ordner pro Kunstwerk">
+      </div>
+      <p class="cap">Ein Ordner = ein Werk. Ordnername = Titel. Die Galerie nutzt den Namen offline im Hintergrund.</p>
+      <h3>Noch dabei</h3>
+      <ul>
+        <li><strong>Ein Ordner = ein Werk.</strong> Nur Fotos dieses Werks hinein, Ordnername = Name des Kunstwerks. Diesen Namen nutzt die Galerie im Hintergrund für mehrere Anwendungen, alles offline.</li>
+        <li>Zum Öffnen reicht der Doppelklick auf <strong>Galerie öffnen.html</strong>. Es ist keine zusätzliche Installation mit Apple-Software nötig.</li>
+        <li>Pause startet den Bildschirmschoner: erst ein Motiv, dann dein Name. In der Hilfe lässt er sich auf Wunsch abschalten, zusammen mit dem Startbildschirm.</li>
+        <li>Radio: Sender von radio.de funktionieren – die Seite des Senders einfügen, zum Beispiel radio.de/s/1live. Ebenso laut.fm und direkte Streams. Leer lassen spielt The Artist Radio. Wechsel in der Hilfe.</li>
+        <li>Hilfe: Hintergrundfarbe für Tag und Nacht, fünf Schriften von elegant bis klassisch, Sprache (Deutsch, English, Français, Español, Polski, Nederlands, Italiano, Latein).</li>
+        <li>Hilfe: <strong>Eingaben löschen und neu einrichten</strong> – Nachfrage Ja oder Nein. Werk-Ordner bleiben. Eine Testkopie schreibt nicht in den Original-Ordner.</li>
+        <li>Dein Porträt als <code>_galerie/assets/portrait.jpg</code> ablegen.</li>
+      </ul>
+    </div>
+    <div class="footline"><span>Artist Site · Informationsblatt</span><span>4</span></div>
+  </section>
+
+  <!-- PAGE 5 -->
+  <section class="page" id="hinweis">
+    <div class="band"><span>Artist Site · Hinweis und Unterstützung</span></div>
+    <div class="pad" style="padding-top:16mm">
+      <h2>Wichtiger Hinweis</h2>
+      <div class="warn">
+        <p><strong>Die Artist Site bildet keine steuerrechtliche und keine rechtliche Grundlage.</strong></p>
+        <p>Rechnung, Zertifikat, MwSt-Auswahl (keine / 7 % / 19 %) und Statistik sind praktische Hilfen für deinen Atelier-Alltag. Sie ersetzen keine Steuerberatung, keine Rechtsberatung und kein Buchhaltungsprogramm. Ob du umsatzsteuerpflichtig bist, welcher Satz gilt und wie du verkaufst, klärst du mit Steuerberater oder Finanzamt. Dieser Flyer und die Website sind keine Auskunft im Sinne der Abgabenordnung und kein Vertragstext.</p>
+      </div>
+      <div class="cols">
+        <div>
+          <h3>Kleine Unterstützung – freiwillig</h3>
+          <p>Die Artist Site darfst du nutzen, ohne etwas zu zahlen. Eine kleine Unterstützung per PayPal ist möglich, aber keine Pflicht. Ich bin dankbar für jede kleine Unterstützung – sie hilft, die Galerie weiter zu pflegen.</p>
+          <div class="pay">
+            <p style="margin:0 0 4px"><strong>PayPal</strong> (Vorschlag 10 €, jeder Betrag ist willkommen)</p>
+            <p style="margin:0;font-size:12px">art@steffenzehrfeld.de</p>
+            <p class="tiny" style="margin:6px 0 0;color:#c4b49a">In der Galerie sitzt oben ein €-Knopf. Du kannst auch direkt in PayPal überweisen. Beides ist freiwillig.</p>
+          </div>
+          <h3>Was im Ordner liegt</h3>
+          <ul class="files">
+            <li><code>Galerie öffnen.html</code></li>
+            <li>Galerie einrichten</li>
+            <li>Galerie aktualisieren</li>
+            <li>Galerie starten</li>
+            <li>ZIP / EPUB fürs iPhone</li>
+            <li>ZIP fürs Webhosting</li>
+            <li>Installationsanweisung.html</li>
+            <li><code>_galerie</code> (nicht umbenennen)</li>
+            <li>Werk-Ordner daneben: ein Werk pro Ordner, Name = Titel des Werks</li>
+          </ul>
+          <h3>Bezug und Kontakt</h3>
+          <p>Diese Datei gibt es als Download über meine Website:<br>
+          <a href="https://art-visionz.wixsite.com/steffenzehrfeld">https://art-visionz.wixsite.com/steffenzehrfeld</a></p>
+          <p>Auf Anfrage versende ich sie auch per Mail. Derzeit funktioniert die Artist Site mit Apple OS (Mac).</p>
+          <p>Pixel-Poet: Steffen Zehrfeld<br>
+          Mail: art@steffenzehrfeld.de</p>
+        </div>
+        <div>
+          <div class="shot-frame">
+            <img src="screenshots/05-hilfe-crop.png" alt="Hilfe Farben und Sprache">
+          </div>
+          <p class="cap">Hilfe: Farben für Tag und Nacht, fünf Schriften, Sprache der Oberfläche.</p>
+          <img class="mood" src="assets/urkunde.jpg" alt="" style="margin-top:8px;height:56mm">
+          <p class="cap">Zertifikat und Rechnung trägst du selbst. Ein Beispiel mit 7 % MwSt steht auf Seite 7.</p>
+        </div>
+      </div>
+      <div class="cols" style="margin-top:5mm">
+        <div class="box" style="margin:0">
+          <p style="margin:0 0 4px"><strong>Was sie ist</strong></p>
+          <p class="tiny" style="margin:0">Deine private Offline-Galerie zum Zeigen, Verkaufen und Ordnen. Ein Ordner pro Werk, der Ordnername ist der Werktitel – die Galerie verwendet ihn im Hintergrund. Name auf Rechnung und Urkunde, Statistik aus deinen eigenen Verkäufen.</p>
+        </div>
+        <div class="box" style="margin:0">
+          <p style="margin:0 0 4px"><strong>Was sie nicht ist</strong></p>
+          <p class="tiny" style="margin:0">Kein Steuerprogramm, keine Rechtsberatung, kein Shop und kein Vertrag. Die MwSt-Auswahl ist eine Hilfe – die Entscheidung liegt bei dir und deinem Steuerberater.</p>
+        </div>
+      </div>
+      <div class="box" style="margin-top:5mm">
+        <p style="margin:0"><strong>In einem Satz:</strong> Artist Site ist eine kleine Datei für Apple OS (Mac), die ich auf Anfrage per Mail versende. Du nutzt sie offline, unterwegs oder online. Sie rät dir nicht, wie du Steuern zahlst – und sie verlangt kein Geld. Wer mag, darf danke sagen.</p>
+      </div>
+    </div>
+    <div class="footline"><span>Artist Site · Steffen Zehrfeld · art@steffenzehrfeld.de</span><span>5</span></div>
+  </section>
+
+  <!-- PAGE 6 -->
+  <section class="page" id="iphone">
+    <div class="band"><span>Artist Site · iPhone, iPad und Schrift</span></div>
+    <div class="pad" style="padding-top:16mm">
+      <h2>Die ZIP-Datei für iPhone und iPad</h2>
+      <p class="lead">Die ZIP wird auf dem Schreibtisch gespeichert. Auf dem iPhone und iPad öffnest du sie zum Beispiel mit der App Pagira. Safari kann solche Seiten dort nicht direkt öffnen.</p>
+      <ol class="steps">
+        <li>In der Galerie zuerst <strong>Galerie starten</strong>, dann <strong>ZIP für iPhone</strong>. Die ZIP-Datei wird auf dem Schreibtisch gespeichert.</li>
+        <li>Ein Doppelklick entpackt sie. Daraus wird ein Ordner mit der ganzen Galerie.</li>
+        <li>Diesen Ordner kannst du in die iCloud legen oder auf das iPhone oder iPad kopieren.</li>
+        <li>Zum Öffnen eignet sich zum Beispiel <strong>Pagira</strong>. Die App zeigt den Ordner offline, mit den HTML- und JavaScript-Seiten und den Bildern. Safari auf iPhone und iPad kann solche Seiten aus einem lokalen Ordner nicht direkt öffnen.</li>
+      </ol>
+      <div class="box">
+        <p style="margin:0"><strong>Pagira</strong> ist nur ein Beispiel. Im App Store:<br>
+        <a href="https://apps.apple.com/de/app/pagira/id6782344666">https://apps.apple.com/de/app/pagira/id6782344666</a><br>
+        Zum Ausprobieren ist sie kostenlos. Nach einer begrenzten Zahl von Öffnungen ist sie nicht mehr kostenfrei.</p>
+      </div>
+      <h3>Wie groß ist das, als Beispiel</h3>
+      <p>Die Galerie von Steffen Zehrfeld mit den Originalbildern ist <strong>33.939 MB</strong> groß, das sind <strong>33,9 GB</strong>. Die ZIP-Datei derselben Werke, mit Bildern auf 1260 Pixel, ist <strong>256 MB</strong> groß. Dieselben Werke, etwa 132-mal leichter. Eine neue, noch leere Artist Site ist deutlich kleiner. Die Zahlen sind das Beispiel aus der gefüllten Galerie.</p>
+      <div class="sizes">
+        <div class="size-item">
+          <div class="size-sq"></div>
+          <p class="size-lab">
+            <span class="k">Originalbilder</span>
+            <strong>33.939 MB</strong>
+            <span>33,9 GB · Galerie Steffen Zehrfeld</span>
+          </p>
+        </div>
+        <div class="size-item">
+          <div class="size-sq small"></div>
+          <p class="size-lab">
+            <span class="k">ZIP, 1260 Pixel</span>
+            <strong>256 MB</strong>
+            <span>etwa 132-mal leichter</span>
+          </p>
+        </div>
+      </div>
+      <p class="tiny">Die Flächen der Quadrate stehen im selben Verhältnis wie die Dateigrößen. Das große Quadrat sind die Originalbilder, das kleine goldene die ZIP.</p>
+      <h3>Schrift in der Hilfe</h3>
+      <p>In der Hilfe kannst du zwischen fünf Schriften wählen, von elegant bis ganz klassisch: Optima, Avenir Next, Gill Sans, Palatino und Baskerville. Alle sind gut lesbar. Die Wahl bleibt auf diesem Gerät gespeichert. Voreingestellt ist Avenir Next. Rechnung, Zertifikat und Preisschild behalten ihre eigene Schrift.</p>
+      <div class="box">
+        <p style="margin:0">Für eine öffentliche Website gibt es eine zweite ZIP. Was online zu sehen ist und wie du sie bei einem Webhosting hochlädst, steht auf Seite 8.</p>
+      </div>
+    </div>
+    <div class="footline"><span>Artist Site · Steffen Zehrfeld · art@steffenzehrfeld.de</span><span>6</span></div>
+  </section>
+
+  <!-- PAGE 7 -->
+  <section class="page" id="rechnung">
+    <div class="band"><span>Artist Site · Rechnung und Zertifikat</span></div>
+    <div class="pad" style="padding-top:16mm">
+      <h2>So sehen Rechnung und Zertifikat aus</h2>
+      <p class="lead">Beides schreibst du selbst am Werk. Hier ein Beispiel mit erfundenen Angaben. Die Rechnung rechnet 7 % Mehrwertsteuer auf den Bruttopreis. Das ist eine Hilfe im Atelier, keine steuerliche Auskunft.</p>
+      <div class="docs">
+        <div>
+          <div class="shot-frame">
+            <img src="screenshots/07-zertifikat.png" alt="Beispiel eines Echtheitszertifikats">
+          </div>
+          <p class="cap">Echtheitszertifikat: Titel, Technik, Maße, Jahr, dein Name, Nummer und QR-Code.</p>
+        </div>
+        <div>
+          <div class="shot-frame">
+            <img src="screenshots/08-rechnung.png" alt="Beispiel einer Rechnung mit 7 Prozent Mehrwertsteuer">
+          </div>
+          <p class="cap">Rechnung mit 7 % MwSt. Beispiel 1.200,00 € brutto: 1.121,50 € netto und 78,50 € MwSt.</p>
+        </div>
+      </div>
+      <div class="cols" style="margin-top:4mm">
+        <div class="box" style="margin:0">
+          <p style="margin:0 0 4px"><strong>Dieselbe Nummer</strong></p>
+          <p class="tiny" style="margin:0">Zertifikat und Rechnung gehören zusammen. Name, Adresse und Mail kommen aus deiner Einrichtung. Drucken und teilen geht direkt aus der Galerie.</p>
+        </div>
+        <div class="box" style="margin:0">
+          <p style="margin:0 0 4px"><strong>Drei Sätze zur Wahl</strong></p>
+          <p class="tiny" style="margin:0">Keine MwSt, 7 % oder 19 %. Der Werkpreis ist der Bruttobetrag. Ob 7 % für dich gilt, klärst du mit Steuerberater oder Finanzamt.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footline"><span>Artist Site · Steffen Zehrfeld · art@steffenzehrfeld.de</span><span>7</span></div>
+  </section>
+
+  <!-- PAGE 8 -->
+  <section class="page" id="online">
+    <div class="band"><span>Artist Site · Offline, unterwegs oder online</span></div>
+    <div class="pad" style="padding-top:16mm">
+      <h2>Du nutzt sie so, wie du willst</h2>
+      <p class="lead">Dieselbe Galerie kann auf dem Mac bleiben, mit aufs iPhone gehen oder als fertige Website im Internet stehen. Ohne Shop, ohne Abo, ohne monatliche Gebühr.</p>
+      <h3>Alle Highlights</h3>
+      <ul class="hi">
+        <li>Galerie mit Suche, Filtern und deinem Namen</li>
+        <li>Preis und Status: verfügbar, verkauft, Info</li>
+        <li>Bei Info nur dein Text zum Werk</li>
+        <li>Jahr, Technik, Träger, Form, Maße, Beschreibung</li>
+        <li>Rechnung und Echtheitszertifikat</li>
+        <li>Mehrwertsteuer: keine, 7 % oder 19 %</li>
+        <li>Preisschilder aus deinen Texten</li>
+        <li>Statistik nach Jahr, Monat und Tag</li>
+        <li>Radio, Bildschirmschoner auf Wunsch aus, Tag und Nacht</li>
+        <li>Fünf Schriften und acht Sprachen</li>
+        <li>Mini-KI, auch für Rechnungen, offline</li>
+        <li>iPhone-ZIP mit Pagira, dazu ein EPUB</li>
+        <li>Web-ZIP: Preise sichtbar oder erst nach Passwort</li>
+        <li>Eingaben löschen und neu einrichten</li>
+      </ul>
+      <h3>Die ZIP fürs Internet</h3>
+      <p>In der Hilfe erzeugst du eine ZIP-Datei auf dem Schreibtisch. Das ist eine fertige Seite, die du hochladen kannst. Dort wählst du, wie die Preise online erscheinen.</p>
+      <p><strong>Preise immer anzeigen.</strong> Jeder sieht die Preise sofort.</p>
+      <p><strong>Passwort anfordern.</strong> Die Preise bleiben verborgen, bis das Passwort stimmt. Es wird aus einem Algorithmus deiner Angaben erzeugt. Den aktuellen Wert zeigt der Tresor oben auf deiner Offline-Seite. Wer die Preise sehen will, schreibt dir. So entsteht der erste Kontakt zu einem Interessenten.</p>
+      <ul>
+        <li>Texte und Status sind online nicht änderbar.</li>
+        <li>Rechnungen und Zertifikate sind nicht zu sehen.</li>
+        <li>Die Anzahl der Werke, der Verkaufswert und der Gesamtwert fehlen.</li>
+        <li>Statt der Hilfe erscheint ein Impressum. Beim Passwort ist die Mail zum Anfordern deine hinterlegte Adresse.</li>
+      </ul>
+      <p class="tiny">Radio, Statistik, Billing und die Mini-KI bleiben auf deinem Mac. Online ist die Seite zum Ansehen. Das Passwort schickst du selbst per Mail, und daraus wird der erste Kontakt.</p>
+      <h3>Hochladen bei einem Webhosting</h3>
+      <p>Du brauchst einen Webhosting-Anbieter, der eine eigene Website aufnimmt. Die ZIP-Datei vom Schreibtisch lädst du dort hoch. Wie das Hochladen heißt, steht bei dem Anbieter.</p>
+      <p class="tiny">Fragt der Anbieter nach einem Ordner, die ZIP mit einem Doppelklick entpacken und den Ordner hochladen, in dem <code>index.html</code> liegt.</p>
+      <div class="box">
+        <p style="margin:0"><strong>Offizielle Website</strong><br>
+        <a href="https://art-visionz.wixsite.com/steffenzehrfeld">https://art-visionz.wixsite.com/steffenzehrfeld</a></p>
+      </div>
+    </div>
+    <div class="footline"><span>Artist Site · Steffen Zehrfeld · art@steffenzehrfeld.de</span><span>8</span></div>
+  </section>
+
+</body>
+</html>

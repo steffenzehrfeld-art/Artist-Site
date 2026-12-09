@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Werk</title>
+<style>
+:root{--bg:#0b0e16;--bg2:#131820;--text:#eef1f6;--muted:#9aa3b2;--accent:#e0b36a;--line:rgba(220,228,255,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Avenir Next","Segoe UI",Helvetica,sans-serif;padding:16px 22px}
+.chrome{display:flex;gap:6px;margin-bottom:12px}
+.dot{width:10px;height:10px;border-radius:50%}
+.d1{background:#ff5f57}.d2{background:#febc2e}.d3{background:#28c840}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:16px;color:var(--muted);font-size:13px}
+.back{color:var(--accent)}
+.wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+.big{height:430px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(135deg,#c45c12,#7a2010 38%,#1a1020 78%,#e8c878)}
+h1{font-weight:500;font-size:26px;margin-bottom:4px}
+.sub{color:var(--accent);font-size:13px;margin-bottom:14px}
+.facts{font-size:13px;line-height:1.85;color:var(--muted)}
+.facts b{color:var(--text);font-weight:500}
+.price{font-size:24px;color:var(--accent);margin:14px 0 6px}
+.status{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:4px 10px;font-size:11px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.acts span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12px}
+.acts .gold{border-color:var(--accent);color:var(--accent)}
+.note{margin-top:16px;color:var(--muted);font-size:12px;line-height:1.5}
+</style></head>
+<body>
+<div class="chrome"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span></div>
+<div class="top"><span class="back">← Zur Übersicht</span><span> · Werke · Abendrot</span></div>
+<div class="wrap">
+  <div class="big"></div>
+  <div>
+    <h1>Abendrot</h1>
+    <p class="sub">Acryl auf Leinwand</p>
+    <div class="facts">
+      <div><b>Jahr</b> · 2024</div>
+      <div><b>Technik</b> · Acryl</div>
+      <div><b>Träger</b> · Leinwand</div>
+      <div><b>Form</b> · Bild</div>
+      <div><b>Maße</b> · 80 × 60 cm</div>
+    </div>
+    <div class="price">1.200 €</div>
+    <span class="status">Verfügbar</span>
+    <div class="acts">
+      <span class="gold">Rechnung schreiben</span>
+      <span class="gold">Zertifikat schreiben</span>
+      <span>Preisschild</span>
+    </div>
+    <p class="note">Jahr, Technik, Träger, Form, Maße und Text kannst du direkt am Werk ändern. Die Mini-KI liest dieselben Angaben.</p>
+  </div>
+</div>
+</body></html>
