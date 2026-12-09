@@ -1,0 +1,20 @@
+Artist Site – Offline-Galerie für Künstlerinnen und Künstler
+============================================================
+
+1. Diesen ganzen Ordner kopieren.
+2. „Galerie öffnen.html“ doppelklicken. Safari öffnet die Seite.
+3. Beim ersten Mal: Name, Adresse, Mail, Website, Telefon und Radio eintragen.
+   Radio: Seite des Senders von radio.de, laut.fm oder direkte Stream-Adresse.
+   Leer lassen spielt The Artist Radio. Später in der Hilfe wechseln.
+   Dann den Knopf auf der Seite drücken.
+4. Preise, Texte, Rechnungen und Zertifikate direkt in der Seite eintragen.
+   Sie bleiben in diesem Browser.
+5. Werk-Unterordner können neben den Ordner _galerie liegen (jedes Werk = ein Ordner).
+6. Zurück auf Anfang: Hilfe → Eingaben löschen und neu einrichten → Ja oder Nein.
+   Werk-Ordner bleiben. Eine Testkopie schreibt nicht in den Original-Ordner.
+
+Ausführlich: Installationsanweisung.html
+In der Galerie: Fragezeichen → Anleitung.
+
+Pixel-Poet: Steffen Zehrfeld
+art@steffenzehrfeld.de

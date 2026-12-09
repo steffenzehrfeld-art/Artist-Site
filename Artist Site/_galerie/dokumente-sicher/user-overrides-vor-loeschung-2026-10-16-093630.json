@@ -1,0 +1,21 @@
+{
+  "prices": {},
+  "status": {},
+  "items": {},
+  "covers": {},
+  "meta": {},
+  "docs": {},
+  "docSeq": 0,
+  "seller": {
+    "name": "mik",
+    "street": "dort 1",
+    "zip": "14315",
+    "city": "bern",
+    "phone": "",
+    "email": "",
+    "vat": "none",
+    "website": ""
+  },
+  "skizzen": null,
+  "savedAt": "2026-10-16T07:36:14.058Z"
+}

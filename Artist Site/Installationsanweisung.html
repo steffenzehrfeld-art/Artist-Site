@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installation · Artist Site</title>
+  <style>
+    :root { --bg:#0f1218; --paper:#f6edd8; --ink:#1c140c; --muted:#5c5346; --gold:#b08d3e; --line:rgba(44,26,16,.16); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); }
+    body { font-family: Palatino, "Iowan Old Style", "Times New Roman", serif; line-height: 1.65; }
+    .page { max-width: 820px; margin: 0 auto; padding: 2.2rem 1.4rem 4rem; }
+    .sheet { background: var(--paper); border: 1px solid #d7c7a2; border-radius: 18px; padding: 2.2rem 2rem 2.6rem; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+    .kicker { letter-spacing: .22em; text-transform: uppercase; font-size: .72rem; color: var(--gold); margin: 0 0 .4rem; }
+    h1 { font-weight: 400; font-size: 2rem; letter-spacing: .04em; margin: 0 0 .4rem; }
+    .lead { color: var(--muted); margin: 0 0 1.6rem; }
+    h2 { margin: 2rem 0 .5rem; font-size: 1.15rem; letter-spacing: .08em; text-transform: uppercase; color: #7a5a22; font-weight: 600; }
+    ol, ul { padding-left: 1.25rem; }
+    li { margin: .4rem 0; }
+    code { font-family: ui-monospace, Menlo, monospace; font-size: .86em; background: #ead9b4; padding: .05rem .35rem; border-radius: 5px; }
+    .box { background: #efe4cc; border: 1px solid var(--line); border-radius: 12px; padding: .85rem 1rem; margin: .8rem 0 1.1rem; }
+    a { color: #8a4a12; }
+    .foot { margin-top: 2rem; font-size: .92rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="page"><div class="sheet">
+    <p class="kicker">Artist Site</p>
+    <h1>Installationsanweisung</h1>
+    <p class="lead">Eine Offline-Galerie für deinen Rechner. Kein Konto, kein Shop, keine Cloud. Pixel-Poet: Steffen Zehrfeld, art@steffenzehrfeld.de.</p>
+
+    <h2>1. Ordner hinlegen</h2>
+    <ol>
+      <li>Diesen ganzen Ordner <code>Artist Site</code> auf deinen Mac kopieren (externe Platte, USB, AirDrop).</li>
+      <li>Einen festen Platz wählen, zum Beispiel Schreibtisch oder eine Festplatte namens Medien.</li>
+      <li>Den inneren Ordner <code>_galerie</code> nicht umbenennen.</li>
+    </ol>
+
+    <h2>2. Zum ersten Mal öffnen</h2>
+    <ol>
+      <li><strong>Galerie öffnen.html</strong> doppelklicken. Safari oder ein anderer Browser öffnet die Seite.</li>
+      <li>Beim ersten Mal erscheint die Einrichtung: Name, Straße, PLZ, Ort, Telefon, E-Mail, Website.</li>
+      <li>MwSt wählen: keine (nebenberuflich), 7 % (Künstler, gewerblich) oder 19 % (Händler, Galerien).</li>
+      <li>Gleich dort einen Radiosender eintragen: Name und Adresse. Es funktionieren die Seite des Senders auf radio.de (zum Beispiel https://www.radio.de/s/1live), laut.fm und direkte Stream-Adressen. Leer lassen spielt The Artist Radio. Später wechselst du den Sender in der Hilfe.</li>
+      <li>Den Knopf auf der Seite drücken. Die Anfangsanimation und der Bildschirmschoner tragen deinen Namen. Danach trägst du Preise, Texte, Rechnungen und Zertifikate direkt in der Seite ein. Sie bleiben in diesem Browser.</li>
+    </ol>
+
+    <h2>3. Werk-Ordner</h2>
+    <p>Jedes Werk ist ein Unterordner direkt in <code>Artist Site</code> (neben <code>_galerie</code>), nicht darin.</p>
+    <ol>
+      <li>Beispiel: <code>Artist Site/Blaues Bild/foto.jpg</code></li>
+      <li>Hast du die Werke schon woanders: lege die Werk-Ordner hier neben <code>_galerie</code>. Lose Bilder oben im Ordner werden nicht als eigene Werke gelesen.</li>
+      <li>Die Übersicht zeigt die Werke, die schon in der Galerie stehen. Preise und Texte trägst du in der geöffneten Seite ein.</li>
+    </ol>
+    <div class="box">Wenn du noch keine Unterordner hast, lege jetzt einen an (beliebiger Name) und lege Bilder hinein. Die Galerie erinnert dich daran, solange der Ordner leer ist.</div>
+
+    <h2>4. Alltag</h2>
+    <ul>
+      <li><strong>Galerie öffnen.html</strong> – ansehen und bearbeiten: Preise, Rechnungen, Zertifikate. Ein Doppelklick reicht.</li>
+      <li><strong>Pause</strong> – Bildschirmschoner mit Motiv und deinem Namen.</li>
+      <li><strong>Statistik</strong> – Übersicht, Umsatz nach Jahr/Monat/Tag; Jahr oder Monat antippen zeigt die verkauften Werke.</li>
+      <li><strong>Spende 10 €</strong> – PayPal an den Pixel-Poet Steffen Zehrfeld.</li>
+    </ul>
+
+    <h2>4a. Alles zurücksetzen</h2>
+    <p>In der Hilfe (Fragezeichen) gibt es den Knopf <strong>Eingaben löschen und neu einrichten</strong>. Es erscheint eine Nachfrage: <strong>Ja</strong> oder <strong>Nein</strong>.</p>
+    <ul>
+      <li><strong>Ja</strong> löscht Name, Adresse, Radio, Preise, Status, Rechnungen, Zertifikate, Farben und Sprache. Danach erscheint wieder die erste Einrichtung.</li>
+      <li>Werk-Ordner und Bilder bleiben.</li>
+      <li>Der Reset gilt für die gerade geöffnete Seite.</li>
+      <li>Eine Testkopie auf einem anderen Laufwerk schreibt nicht in den Original-Ordner. Reset gilt immer nur für die Galerie, die du gerade geöffnet hast.</li>
+    </ul>
+
+    <h2>5. Porträt</h2>
+    <p>Dein Foto als <code>_galerie/assets/portrait.jpg</code> ablegen, dann Seite neu laden.</p>
+
+    <h2>6. Anleitung in der Galerie</h2>
+    <p>Fragezeichen oben rechts, dann <strong>Anleitung in neuem Fenster</strong>. Dort stehen die Schritte mit Bildern: Ordner, Einlesen, Werk, Rechnung, iPhone und die Webseite.</p>
+
+    <p class="foot">Pixel-Poet: Steffen Zehrfeld · <a href="mailto:art@steffenzehrfeld.de">art@steffenzehrfeld.de</a></p>
+  </div></div>
+</body>
+</html>

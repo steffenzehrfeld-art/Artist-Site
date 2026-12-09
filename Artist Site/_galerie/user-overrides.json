@@ -1,0 +1,19 @@
+{
+  "prices": {},
+  "status": {},
+  "items": {},
+  "covers": {},
+  "meta": {},
+  "seller": {
+    "name": "",
+    "street": "",
+    "zip": "",
+    "city": "",
+    "phone": "",
+    "email": "",
+    "vat": "none"
+  },
+  "docs": {},
+  "docSeq": 0,
+  "savedAt": "2026-10-16T07:37:07.008Z"
+}

@@ -1,0 +1,1 @@
+window.GALLERY_OVERRIDES = {"prices": {}, "status": {}, "items": {}, "covers": {}, "meta": {}, "docs": {}, "docSeq": 0, "seller": {"name": "", "street": "", "zip": "", "city": "", "phone": "", "email": "", "vat": "none"}, "skizzen": null, "savedAt": "2026-10-08T16:23:18Z"};
