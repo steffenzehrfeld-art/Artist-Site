@@ -1,5 +1,5 @@
 # Artist-Site
-A dedicated website for your work. Use it offline on your Mac, on the go, or online—with no shop and no monthly fees. You showcase your work, make sales, and handle your own invoicing and certificates of authenticity.
+A dedicated website for your work. Use it offline on your Mac, on the go, or online—with no shop and no monthly fees. You showcase your work, make sales, and handle your own invoicing and certificates of authenticity.README in English below !
 # Artist Site
 
 **Offline-Galerie für Künstler – Version 2.1**
