@@ -1,0 +1,7 @@
+Rechnungen und Zertifikate dieser Galerie.
+Jede JSON-Datei ist ein Dokument. Diesen Ordner nicht löschen.
+Öffnen und korrigieren: in der Galerie Billing öffnen, suchen und den Eintrag antippen.
+Jede Änderung wird auf diesem Mac gespeichert, auch wenn die Seite nur als Datei geöffnet wurde.
+Die Dateien bleiben auf diesem Mac, auch wenn der Browser geleert wird.
+
+Noch keine Rechnung und kein Zertifikat.

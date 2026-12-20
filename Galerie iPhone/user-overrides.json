@@ -1,0 +1,19 @@
+{
+  "prices": {},
+  "status": {},
+  "items": {},
+  "covers": {},
+  "meta": {},
+  "docs": {},
+  "docSeq": 0,
+  "seller": {
+    "name": "",
+    "street": "",
+    "zip": "",
+    "city": "",
+    "phone": "",
+    "email": "",
+    "vat": "none"
+  },
+  "skizzen": null
+}

@@ -1,0 +1,39 @@
+Offline-Galerie fürs iPhone
+=====================================
+
+Das ist die Offline-Galerie fürs iPhone mit schärferen Vorschaubildern
+(5 Bilder, etwa 0 MB, lange Seite 1260 Pixel).
+Die großen Originaldateien sind nicht enthalten.
+Das EPUB auf dem Schreibtisch bleibt extra klein (lange Seite 420 Pixel).
+
+So kommt sie aufs iPhone
+------------------------
+1. Die Datei „Galerie.epub“ oder das ZIP per AirDrop
+   auf das iPhone senden (oder per USB / iCloud Drive).
+2. Auf dem iPhone: Mitteilungen → AirDrop → „Für „Dateien“ sichern“.
+3. App „Dateien“ öffnen, ZIP antippen – sie wird entpackt.
+4. Den Ordner „Galerie iPhone“ öffnen und auf „index.html“ tippen.
+
+Wenn die Bilder nicht erscheinen
+--------------------------------
+Das iPhone darf in Safari oft keine lokalen Bilder neben einer HTML-Datei laden.
+Dann eine kostenlose App nutzen, die lokale Webseiten kann:
+
+  • Documents von Readdle (kostenlos im App Store)
+    → Ordner „Galerie iPhone“ öffnen → index.html antippen
+
+  • oder „HTML Viewer“, „iCab Mobile“
+
+Danach: Teilen → „Zum Home-Bildschirm“ – dann öffnet sie sich wie eine App.
+
+Was du darin tun kannst
+-----------------------
+Blättern, suchen, Preise und Status (die Änderungen bleiben auf dem iPhone).
+Radio braucht Internet. Große Originalfotos sind absichtlich nicht dabei,
+damit die Datei klein bleibt.
+
+Neu erzeugen
+------------
+ZIP (Galerie fürs iPhone): „ZIP für iPhone“ doppelt anklicken.
+EPUB (Preis, Maße, Texte): „EPUB für iPhone“ doppelt anklicken.
+Komplett (ZIP + EPUB): „Für iPhone vorbereiten“ doppelt anklicken.

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Handhabung · Offline-Galerie</title>
+  <style>
+    :root {
+      --bg: #0f1218;
+      --paper: #f6edd8;
+      --ink: #1c140c;
+      --muted: #5c5346;
+      --gold: #b08d3e;
+      --line: rgba(44, 26, 16, .16);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); }
+    body {
+      font-family: Palatino, "Iowan Old Style", "Times New Roman", serif;
+      line-height: 1.65;
+    }
+    .page {
+      width: min(820px, 100%);
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2.2rem 1.4rem 4rem;
+    }
+    .sheet {
+      background: var(--paper);
+      border: 1px solid #d7c7a2;
+      border-radius: 18px;
+      padding: 2.2rem 2rem 2.6rem;
+      box-shadow: 0 24px 60px rgba(0,0,0,.35);
+    }
+    .kicker {
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      font-size: .72rem;
+      color: var(--gold);
+      margin: 0 0 .4rem;
+    }
+    h1 {
+      font-weight: 400;
+      font-size: 2rem;
+      letter-spacing: .04em;
+      margin: 0 0 .4rem;
+    }
+    .lead { color: var(--muted); margin: 0 0 1.6rem; }
+    h2 {
+      margin: 2rem 0 .5rem;
+      font-size: 1.15rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #7a5a22;
+      font-weight: 600;
+    }
+    h3 { margin: 1.2rem 0 .35rem; font-size: 1.05rem; }
+    p, li { font-size: 1.02rem; }
+    ol, ul { padding-left: 1.25rem; }
+    li { margin: .35rem 0; }
+    code {
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: .86em;
+      background: #ead9b4;
+      padding: .05rem .35rem;
+      border-radius: 5px;
+    }
+    .box {
+      background: #efe4cc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: .85rem 1rem;
+      margin: .8rem 0 1.1rem;
+    }
+    a { color: #8a4a12; }
+    figure { margin: .7rem 0 1.15rem; min-width: 0; max-width: 100%; }
+    figure img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #0f1218;
+    }
+    figcaption { color: var(--muted); font-size: .9rem; margin-top: .4rem; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; min-width: 0; }
+    @media (max-width: 700px) {
+      .pair { grid-template-columns: 1fr; }
+      .page { padding: 1rem .75rem 3rem; }
+      .sheet { padding: 1.25rem 1rem 1.8rem; }
+      h1 { font-size: 1.7rem; }
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+    .print {
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: #7a5a22;
+      border-radius: 999px;
+      padding: .4rem .9rem;
+      font: inherit;
+      cursor: pointer;
+    }
+    nav a { margin-right: .85rem; text-decoration: none; font-size: .92rem; }
+    @media print {
+      body { background: #fff; }
+      .sheet { box-shadow: none; border: 0; padding: 0; }
+      .print { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <article class="sheet">
+      <div class="top">
+        <p class="kicker">Artist Site</p>
+        <button class="print" type="button" onclick="window.print()">Drucken</button>
+      </div>
+      <h1>So geht die Galerie</h1>
+      <p id="lang-status" hidden></p>
+      <p class="lead">Acht kurze Schritte. Die Bilder sind Beispiele mit dem erfundenen Namen Mira Holm. Bei dir steht dein Name. Alles bleibt auf deinem Mac.</p>
+      <nav>
+        <a href="#start">Öffnen</a>
+        <a href="#ordner">Ordner</a>
+        <a href="#einlesen">Einlesen</a>
+        <a href="#uebersicht">Übersicht</a>
+        <a href="#werk">Werk</a>
+        <a href="#rechnung">Rechnung</a>
+        <a href="#hilfe">Hilfe</a>
+        <a href="#iphone">iPhone</a>
+        <a href="#online">Internet</a>
+      </nav>
+
+      <h2 id="start">1. Öffnen</h2>
+      <ol>
+        <li>Den ganzen Ordner <strong>Artist Site</strong> auf den Mac kopieren.</li>
+        <li>Den inneren Ordner <code>_galerie</code> nicht umbenennen.</li>
+        <li><strong>Galerie öffnen.html</strong> doppelklicken.</li>
+      </ol>
+      <p>Beim ersten Mal Name, Anschrift, E-Mail, Telefon, Website, Radio und MwSt eintragen. Dann den Knopf auf der Seite drücken. Damit ist die Galerie offen. Preise, Texte, Rechnungen und Zertifikate trägst du dort ein. Sie bleiben in diesem Browser.</p>
+      <figure>
+        <img src="anleitung-bilder/einrichtung.png" alt="Erste Einrichtung: Name, Adresse, Radio und MwSt">
+        <figcaption>Beispiel. Deine Angaben erscheinen in der Galerie, auf der Rechnung und im Bildschirmschoner.</figcaption>
+      </figure>
+      <p>Radio: die Seite des Senders auf radio.de, eine laut.fm-Adresse oder ein direkter Stream. Leer lassen spielt The Artist Radio. Später wechselst du den Sender in der Hilfe. Das Radio braucht Internet, die Galerie nicht.</p>
+
+      <h2 id="ordner">2. Ein Ordner, ein Werk</h2>
+      <figure>
+        <img src="anleitung-bilder/ordner.png" alt="Ein Ordner pro Kunstwerk neben dem Ordner _galerie">
+        <figcaption>Der Ordnername ist der Werktitel. Die Galerie nutzt ihn für Karte, Suche, Rechnung, Zertifikat, Preisschild und Mini-KI.</figcaption>
+      </figure>
+      <ol>
+        <li>Neben <code>_galerie</code> für jedes Werk einen eigenen Ordner anlegen.</li>
+        <li>Den Ordner so benennen wie das Werk.</li>
+        <li>Nur Fotos dieses einen Werks hineinlegen.</li>
+      </ol>
+      <p>Liegen die Werke schon in einem anderen Ordner, lege die Werk-Ordner hier neben <code>_galerie</code>. Übernommen werden die Unterordner, nicht lose Bilder oben im Ordner.</p>
+
+      <h2 id="einlesen">3. Einlesen</h2>
+      <ol>
+        <li>Das Fragezeichen oben rechts öffnen.</li>
+        <li><strong>Galerie aktualisieren</strong> oder <strong>Jetzt ausführen</strong> drücken.</li>
+        <li>Lädt die Seite nicht von selbst neu, einmal neu laden.</li>
+      </ol>
+      <div class="box">Preise, Texte, Rechnungen und Zertifikate trägst du direkt in der geöffneten Seite ein. Neue Ordner erscheinen in der Übersicht, wenn die Galerie über den lokalen Server läuft.</div>
+      <p>Ordner, die schon hier liegen, bleiben. Ein Doppelklick auf <strong>Galerie öffnen.html</strong> öffnet die Seite.</p>
+
+      <h2 id="uebersicht">4. Die Übersicht</h2>
+      <figure>
+        <img src="anleitung-bilder/galerie.png" alt="Galerie-Übersicht mit Suche, Filtern und Werkkarten">
+        <figcaption>Beispielansicht. Oben suchen und filtern. Eine Karte antippen öffnet das Werk.</figcaption>
+      </figure>
+      <p>Die Kugeln oben: MKI, Statistik, Billing, Tag/Nacht, Pause, Hilfe. Ganz rechts die Spende, freiwillig. Die Zahlen unter dem Namen rechnen mit den Preisen, die du einträgst.</p>
+
+      <h2 id="werk">5. Am Werk</h2>
+      <figure>
+        <img src="anleitung-bilder/werk.png" alt="Werkansicht mit Preis, Status, Rechnung und Zertifikat">
+        <figcaption>Preis, Status und Text stehen direkt am Werk.</figcaption>
+      </figure>
+      <ol>
+        <li>Preis eintippen, dann Enter oder neben das Feld klicken.</li>
+        <li>Status wählen: <strong>Verfügbar</strong>, <strong>Verkauft</strong> oder <strong>Info</strong>.</li>
+        <li>Bei <strong>Info</strong> bleibt nur der Text sichtbar. Jahr, Technik, Träger, Form und Maße sind ausgeblendet und bleiben gespeichert.</li>
+        <li>Jahr, Technik, Träger, Form, Maße und den Text direkt am Werk ändern.</li>
+        <li>Als Titelbild das Foto wählen, das auf der Karte erscheinen soll.</li>
+      </ol>
+      <p><strong>Preisschild</strong> macht aus Titel, Maßen, Preis und Kurztext ein druckbares Schild. Die Mini-KI liest dieselben Angaben, offline. Internet nutzt sie nur, wenn du es einschaltest.</p>
+
+      <h2 id="rechnung">6. Rechnung und Zertifikat</h2>
+      <p>Am Werk auf <strong>Rechnung schreiben</strong> oder <strong>Zertifikat schreiben</strong>. Beide bekommen dieselbe Nummer. Name und Anschrift kommen aus der Einrichtung. In Billing findest du die Dokumente später wieder, kannst die Sperre lösen und korrigieren.</p>
+      <div class="pair">
+        <figure>
+          <img src="anleitung-bilder/zertifikat.png" alt="Beispiel eines Echtheitszertifikats">
+          <figcaption>Zertifikat: Titel, Technik, Maße, Jahr, dein Name, Nummer und QR-Code.</figcaption>
+        </figure>
+        <figure>
+          <img src="anleitung-bilder/rechnung.png" alt="Beispiel einer Rechnung mit 7 Prozent Mehrwertsteuer">
+          <figcaption>Rechnung, Beispiel 7 %: 1.200,00 € brutto, davon 1.121,50 € netto und 78,50 € MwSt.</figcaption>
+        </figure>
+      </div>
+      <div class="box">MwSt: keine, 7 % oder 19 %. Der Werkpreis ist der Bruttobetrag. Ob 7 % für dich gilt, klärst du mit dem Finanzamt. Das hier ist keine Steuerberatung. Die Dokumente bleiben auf diesem Mac. Die öffentliche Website bekommt sie nicht.</div>
+      <p>Ist ein Werk verkauft und liegen Rechnung und Zertifikat vor, sind Preis und Status gesperrt, bis du sie in Billing wieder öffnest. Eine Neueinrichtung legt vorher eine Kopie der Dokumente beiseite. Die Werk-Ordner bleiben.</p>
+
+      <h2 id="hilfe">7. Hilfe, Statistik, Pause</h2>
+      <div class="pair">
+        <figure>
+          <img src="anleitung-bilder/hilfe.png" alt="Hilfe mit Farben und Sprachen">
+          <figcaption>Farben für Tag und Nacht, Sprache der Oberfläche.</figcaption>
+        </figure>
+        <figure>
+          <img src="anleitung-bilder/statistik.png" alt="Statistik mit Umsatz nach Jahr und Monat">
+          <figcaption>Jahr oder Monat antippen zeigt die verkauften Werke.</figcaption>
+        </figure>
+      </div>
+      <ul>
+        <li>Schriften: Optima, Avenir Next, Gill Sans, Palatino, Baskerville. Voreingestellt ist Avenir Next.</li>
+        <li>Sprachen: Deutsch, English, Français, Español, Polski, Nederlands, Italiano, Latein.</li>
+        <li><strong>Pause</strong> startet den Bildschirmschoner mit einem Motiv und deinem Namen. Klick oder Escape beendet ihn.</li>
+        <li>Porträt: eine Datei <code>portrait.jpg</code> nach <code>_galerie/assets</code> legen und die Seite neu laden.</li>
+      </ul>
+      <p>Alles zurück auf Anfang: Hilfe, <strong>Eingaben löschen und neu einrichten</strong>, dann Ja oder Nein. Nein ändert nichts. Ja löscht Name, Preise, Rechnungen und Zertifikate auf diesem Mac. Die Werk-Ordner bleiben. Eine Kopie der Dokumente bleibt in <code>_galerie/dokumente-sicher</code>.</p>
+
+      <h2 id="iphone">8. iPhone, iPad und Internet</h2>
+      <ol>
+        <li>Preise, Texte und Dokumente liegen bereits in diesem Ordner. Die ZIP nimmt sie mit.</li>
+        <li>In der Hilfe <strong>ZIP für iPhone</strong>. Die Datei liegt auf dem Schreibtisch. Ein Doppelklick entpackt sie.</li>
+        <li>Den Ordner in die iCloud legen oder auf das iPhone oder iPad kopieren.</li>
+        <li>Öffnen mit der kostenlosen App <a href="https://apps.apple.com/de/app/pagira/id6782344666">Pagira</a>. Safari auf iPhone und iPad öffnet so einen Ordner nicht.</li>
+      </ol>
+      <p><strong>EPUB für iPhone</strong> ist das kleine Buch für Apple Bücher. <strong>Für iPhone vorbereiten</strong> macht ZIP und EPUB zusammen.</p>
+      <p>Als Größenbeispiel, eine volle Galerie: die Originalbilder sind 33.939 MB, das sind 33,9 GB. Dieselbe Galerie als ZIP mit Bildern auf 1260 Pixel ist 256 MB. Eine neue Artist Site ist deutlich kleiner.</p>
+      <h3 id="online">Ins Internet</h3>
+      <ol>
+        <li>In der Hilfe <strong>ZIP fürs Webhosting</strong>. Auch diese Datei liegt auf dem Schreibtisch.</li>
+        <li>Die ZIP mit der Maus auf <a href="https://app.netlify.com/drop">app.netlify.com/drop</a> ziehen. Ein kostenloses Konto gibt es unter <a href="https://app.netlify.com">app.netlify.com</a>.</li>
+        <li>Fragt die Seite nach einem Ordner: die ZIP entpacken und den Ordner ziehen, in dem <code>index.html</code> ganz oben liegt.</li>
+      </ol>
+      <p>In der Hilfe wählst du für diese ZIP: Preise immer anzeigen, oder ein Passwort anfordern. Bei der zweiten Wahl bleiben die Preise verborgen, bis das Passwort stimmt. Es wird aus einem Algorithmus deiner Angaben erzeugt. Den Wert zeigt der Tresor oben auf deiner Seite. Wer es anfordert, schreibt dir. So entsteht der erste Kontakt zu einem Interessenten. Texte lassen sich online nicht ändern. Rechnungen, Zertifikate und die Zahlen oben fehlen. Statt der Hilfe steht das Impressum mit deiner E-Mail. Ein Beispiel: <a href="https://steffenzehrfeld.netlify.app">steffenzehrfeld.netlify.app</a></p>
+
+      <h2>Kurz merken</h2>
+      <ul>
+        <li>Ordner anlegen, Ordner benennen wie das Werk, Fotos hinein, dann <strong>Galerie aktualisieren</strong>.</li>
+        <li>Preis und Status am Werk. Rechnung und Zertifikat dort schreiben, später in Billing finden.</li>
+        <li>iPhone mit Pagira. Internet per Drag and Drop der Web-ZIP.</li>
+      </ul>
+      <p>Pixel-Poet: Steffen Zehrfeld, <a href="mailto:art@steffenzehrfeld.de">art@steffenzehrfeld.de</a>. Die Spende ist freiwillig.</p>
+    </article>
+  </div>
+
+  <script>
+  (function () {
+    var LANGS = ["de","en","fr","es","pl","nl","it","la"];
+    var LANG_KEY = "ag-lang";
+    var MAP_KEY = "ag-i18n-map";
+    var code = "de";
+    try {
+      var v = localStorage.getItem(LANG_KEY);
+      if (LANGS.indexOf(v) >= 0) code = v;
+    } catch (e) {}
+    if (code === "de") return;
+    document.documentElement.lang = code;
+    var map = {};
+    try { map = JSON.parse(localStorage.getItem(MAP_KEY + "-" + code) || "{}") || {}; } catch (e) {}
+    var skip = "script,style,code,pre,a";
+    function looks(s) {
+      return /[äöüÄÖÜß]/.test(s) || /\b(und|der|die|das|ist|für|mit|nicht|oder|galerie|hilfe|rechnung|zertifikat|werk|iphone)\b/i.test(s);
+    }
+    function apply() {
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+          if (!n.nodeValue || !n.nodeValue.replace(/\s/g, "")) return NodeFilter.FILTER_REJECT;
+          var el = n.parentElement;
+          if (!el || (el.closest && el.closest(skip))) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var n;
+      while ((n = w.nextNode())) {
+        if (n._szDe == null) n._szDe = n.nodeValue;
+        if (map[n._szDe]) n.nodeValue = map[n._szDe];
+      }
+    }
+    apply();
+    var missing = [];
+    (function collect() {
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+          if (!n.nodeValue || !n.nodeValue.replace(/\s/g, "")) return NodeFilter.FILTER_REJECT;
+          var el = n.parentElement;
+          if (!el || (el.closest && el.closest(skip))) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var n;
+      while ((n = w.nextNode())) {
+        var s = n._szDe || n.nodeValue;
+        if (s && looks(s) && !map[s] && missing.indexOf(s) < 0) missing.push(s);
+      }
+    })();
+    var st = document.getElementById("lang-status");
+    if (!missing.length) return;
+    if (st) {
+      st.hidden = false;
+      st.style.color = "#b08d3e";
+      st.textContent = "Kurzer Hinweis: Für die Übersetzung dieser Anleitung wird kurz das Internet genutzt.";
+    }
+    function split(s) {
+      if (s.length <= 380) return [s];
+      var out = [], buf = "", bits = s.split(". ");
+      for (var i = 0; i < bits.length; i++) {
+        var p = bits[i] + (i < bits.length - 1 ? ". " : "");
+        if (buf && buf.length + p.length > 380) { out.push(buf); buf = p; }
+        else buf += p;
+      }
+      if (buf) out.push(buf);
+      return out;
+    }
+    var jobs = [];
+    missing.forEach(function (s) { split(s).forEach(function (p) { if (jobs.indexOf(p) < 0) jobs.push(p); }); });
+    var i = 0;
+    function next() {
+      if (i >= jobs.length) {
+        try { localStorage.setItem(MAP_KEY + "-" + code, JSON.stringify(map)); } catch (e) {}
+        apply();
+        if (st) st.textContent = "Anleitung übersetzt.";
+        return;
+      }
+      var q = jobs[i++];
+      var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(q) + "&langpair=" + encodeURIComponent("de|" + code);
+      fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+        var t = d && d.responseData && d.responseData.translatedText;
+        if (t && !/MYMEMORY WARNING/i.test(t)) map[q] = t;
+      }).catch(function () {}).then(next);
+    }
+    next();
+  })();
+  </script>
+
+</body>
+</html>
