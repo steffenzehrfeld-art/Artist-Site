@@ -68,3 +68,54 @@ art@steffenzehrfeld.de
 
 
 Website: https://www.steffenzehrfeld.de
+
+**Offline Gallery for Artists – Version 2.1**  
+by Steffen Zehrfeld (Pixelpoet & Artist)
+
+Your own website for your works. Offline on the Mac, on the go, or online – without a shop and without monthly fees. You show, you sell, and you write the invoice and certificate of authenticity yourself.
+
+## What is the Artist Site?
+
+You get a ready-made gallery and use it however you want: offline on the Mac, on the go, or online. Currently the file runs on Apple OS. Your name, your works, your page.
+
+### What you can do with it
+- Display, search, and filter works as a screen gallery
+- Set prices and status (available, sold, info)
+- Enter year, technique, support, form, dimensions, and text for each work
+- Write, print, and share invoices and certificates of authenticity
+- Generate price tags with short text from your entries
+- See revenue by year, month, and day – with a click on the sold works
+- Place the gallery as a ZIP on the iPhone (open with the Pagira app) and as a small EPUB in Apple Books
+- Upload a second ZIP as a finished website (prices always visible or only after a password)
+- Your own radio (radio.de, laut.fm, or a stream), screensaver with your name, day and night colors, five fonts, eight languages
+- The mini-AI queries your archive, invoices, and certificates – offline
+
+### Benefits for you as an artist
+- You stay independent. No portal, no commission, no cloud.
+- Your name appears everywhere: gallery, invoice, certificate, screensaver.
+- The works stay with you. Folders on your disk, not on a server.
+- One folder, one work. Name the folder the same as the artwork.
+- Sales are documented. Number, buyer, date – invoice and certificate belong together.
+
+## Requirements
+- Currently only with Apple OS (Mac)
+- Browser (Safari or another modern browser)
+- On the go: iPhone/iPad + Pagira app (or similar) to open the ZIP
+
+## Quick Start
+1. Copy the entire **Artist Site** folder to the Mac. Do not rename the inner folder `_galerie`.
+2. Double-click **Galerie öffnen.html**. Version 2.1 needs no additional installation with Apple software.
+3. On the first run, enter name, address, email, website, phone, radio, and VAT, then press the button on the page.
+4. For each work, create its own subfolder *next to* `_galerie` and put only photos of that one artwork into it. Name the folder the same as the work.
+5. Enter prices, texts, invoices, and certificates directly in the open page.
+
+The complete instructions are available in the gallery under the question mark and in the file `Installationsanweisung.html`.
+
+## Download
+You can find the current version under **Releases**.
+
+## Contact
+Steffen Zehrfeld  
+art@steffenzehrfeld.de  
+
+Website: https://www.steffenzehrfeld.de
